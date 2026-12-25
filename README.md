@@ -129,3 +129,4 @@ docker compose cp app:/photos ./photos-mentes
 ## Licenc
 
 A program az [AGPL-3.0](LICENSE) szerint szabadon használható és módosítható. Aki módosítva üzemelteti, annak a forráskódot is elérhetővé kell tennie. A beküldött megfigyelések licence CC BY 4.0. A térképen a határ, a folyók és a tavak a [Natural Earth](https://www.naturalearthdata.com) közkincs adataiból származnak, a részletes háttértérkép az OpenStreetMap közreműködőié (ODbL).
+(azért indítottam ezt a projektet hogy a víz megtartás Magyarországon egy adatbázisba felhasználó barát módon folyón)  
