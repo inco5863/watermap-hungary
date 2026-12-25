@@ -1,0 +1,7 @@
+{
+  "appId": "hu.watermaphungary.app",
+  "appName": "WaterMap Hungary",
+  "webDir": "../frontend/out",
+  "appendUserAgent": "WaterMapHungary",
+  "backgroundColor": "#f4f6f1"
+}

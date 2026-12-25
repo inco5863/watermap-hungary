@@ -1,0 +1,29 @@
+# secrets: only the empty template is public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# real data: database dumps, photos, exports
+*.dump
+*.sql.gz
+*.gpkg
+backend/photos/
+photos-mentes/
+
+# local tools and builds
+.claude/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+frontend/public/vendor/
+frontend/demo-out/

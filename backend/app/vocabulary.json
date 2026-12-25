@@ -1,0 +1,462 @@
+{
+ "statuses": {
+  "unverified": "Nem ellenőrzött megfigyelés",
+  "in_review": "Ellenőrzés alatt",
+  "field_check": "További terepi vizsgálat szükséges",
+  "verified": "Szakértőileg ellenőrzött adat",
+  "rejected": "Elutasított"
+ },
+ "categories": {
+  "existing": {
+   "label": "Meglévő vizes élőhely",
+   "help": "Mocsár, láp, nádas, tó vagy nedves rét, amely most is él."
+  },
+  "drying": {
+   "label": "Kiszáradó vizes élőhely",
+   "help": "Még látszik, hogy vizes hely, de egyre kevesebb benne a víz."
+  },
+  "former": {
+   "label": "Korábban vízzel borított terület",
+   "help": "Régen víz volt itt, ma már nincs."
+  },
+  "temporary": {
+   "label": "Időszakos vízállás",
+   "help": "Eső vagy hóolvadás után megáll itt a víz, aztán eltűnik."
+  },
+  "channel": {
+   "label": "Vízelvezető csatorna",
+   "help": "Árok vagy csatorna, amely elvezeti a vizet."
+  },
+  "retention": {
+   "label": "Természetes vízvisszatartási lehetőség",
+   "help": "Mélyedés vagy régi meder, ahol szerinted megmaradhatna a víz."
+  },
+  "degraded": {
+   "label": "Leromlott élőhely",
+   "help": "Szemetes, feltöltött, felszántott vagy elgazosodott vizes hely."
+  },
+  "restoration": {
+   "label": "Potenciális élőhely-helyreállítási helyszín",
+   "help": "Olyan hely, amelyet szerinted érdemes lenne újra élővé tenni."
+  },
+  "biodiversity": {
+   "label": "Biodiverzitási megfigyelés",
+   "help": "Érdekes növényt vagy állatot láttál. A pontos hely nem lesz nyilvános."
+  },
+  "unsure": {
+   "label": "Nem tudom",
+   "help": "Nem baj, egy szakértő majd besorolja."
+  }
+ },
+ "questions": [
+  {
+   "id": "change",
+   "text": "Mi változott a legutóbbi megfigyelés óta?",
+   "help": "Nézd meg a korábbi adatokat, és hasonlítsd össze azzal, amit most látsz.",
+   "options": {
+    "wetter": {
+     "label": "Több a víz",
+     "scene": {
+      "water": "open"
+     }
+    },
+    "same": {
+     "label": "Nagyjából ugyanolyan",
+     "scene": {
+      "water": "patches",
+      "plants": "grass"
+     }
+    },
+    "drier": {
+     "label": "Kevesebb a víz",
+     "scene": {
+      "soil": "cracked"
+     }
+    },
+    "damaged": {
+     "label": "Átalakították vagy megsérült",
+     "scene": {
+      "plants": "crops"
+     }
+    }
+   },
+   "when": {
+    "revisit": true
+   }
+  },
+  {
+   "id": "water",
+   "text": "Látsz most vizet?",
+   "help": "Az is számít, ha csak nedves a föld.",
+   "options": {
+    "open": {
+     "label": "Igen, összefüggő vizet",
+     "scene": {
+      "water": "open"
+     }
+    },
+    "patches": {
+     "label": "Igen, kisebb foltokban",
+     "scene": {
+      "water": "patches",
+      "plants": "grass"
+     }
+    },
+    "moist": {
+     "label": "Nem, de nedves a talaj",
+     "scene": {
+      "soil": "mud",
+      "plants": "grass"
+     }
+    },
+    "dry": {
+     "label": "Nem, minden száraz",
+     "scene": {
+      "soil": "dry"
+     }
+    }
+   }
+  },
+  {
+   "id": "extent",
+   "text": "Mekkora a víz?",
+   "help": "Elég megbecsülni. Ha több folt van, képzeld őket egymás mellé.",
+   "options": {
+    "small": {
+     "label": "Kisebb, mint egy szoba",
+     "scene": {
+      "water": "small",
+      "plants": "grass"
+     }
+    },
+    "medium": {
+     "label": "Legfeljebb focipálya méretű",
+     "scene": {
+      "water": "patches"
+     }
+    },
+    "large": {
+     "label": "Nagyobb egy focipályánál",
+     "scene": {
+      "water": "open"
+     }
+    }
+   },
+   "when": {
+    "question": "water",
+    "in": [
+     "open",
+     "patches"
+    ]
+   }
+  },
+  {
+   "id": "vegetation",
+   "text": "Milyen növényekből van a legtöbb?",
+   "help": "Nem kell tudnod a nevüket, válaszd a hasonló képet.",
+   "options": {
+    "reeds": {
+     "label": "Magas nád, gyékény",
+     "scene": {
+      "plants": "reeds",
+      "water": "small"
+     }
+    },
+    "grass": {
+     "label": "Fű, alacsony növények",
+     "scene": {
+      "plants": "grass"
+     }
+    },
+    "trees": {
+     "label": "Bokrok, fák",
+     "scene": {
+      "plants": "trees"
+     }
+    },
+    "crops": {
+     "label": "Szántóföldi növények",
+     "scene": {
+      "plants": "crops"
+     }
+    },
+    "bare": {
+     "label": "Alig van növény",
+     "scene": {
+      "soil": "dry"
+     }
+    }
+   }
+  },
+  {
+   "id": "tussocks",
+   "text": "Látsz kiemelkedő növénycsomókat?",
+   "help": "Olyan fűcsomókat, amelyek kis dombként állnak ki a földből vagy a vízből. Ezek hosszan tartó vizességre utalhatnak.",
+   "options": {
+    "yes": {
+     "label": "Igen",
+     "scene": {
+      "plants": "tussocks",
+      "water": "small"
+     }
+    },
+    "no": {
+     "label": "Nem",
+     "scene": {
+      "plants": "grass"
+     }
+    }
+   },
+   "when": {
+    "question": "vegetation",
+    "not_in": [
+     "trees",
+     "crops",
+     "bare"
+    ]
+   }
+  },
+  {
+   "id": "soil",
+   "text": "Milyen a talaj felszíne?",
+   "help": "Nézd a földet a növények között.",
+   "options": {
+    "mud": {
+     "label": "Sáros, puha",
+     "scene": {
+      "soil": "mud"
+     }
+    },
+    "cracked": {
+     "label": "Repedezett",
+     "scene": {
+      "soil": "cracked"
+     }
+    },
+    "salty": {
+     "label": "Fehéres, sós foltok",
+     "scene": {
+      "soil": "salty"
+     }
+    },
+    "firm": {
+     "label": "Száraz, kemény",
+     "scene": {
+      "soil": "dry"
+     }
+    },
+    "covered": {
+     "label": "Nem látszik a növényektől",
+     "scene": {
+      "plants": "grass",
+      "soil": "green"
+     }
+    }
+   },
+   "when": {
+    "question": "water",
+    "not_in": [
+     "open"
+    ]
+   }
+  },
+  {
+   "id": "drying",
+   "text": "Látsz kiszáradásra utaló jeleket?",
+   "help": "Többet is választhatsz.",
+   "multiple": true,
+   "options": {
+    "dead_reeds": {
+     "label": "Elszáradt nád",
+     "scene": {
+      "plants": "deadreeds",
+      "soil": "dry"
+     }
+    },
+    "shells": {
+     "label": "Kagyló- vagy csigahéjak",
+     "scene": {
+      "soil": "dry",
+      "shells": true
+     }
+    },
+    "waterline": {
+     "label": "Régi vízszint nyoma",
+     "scene": {
+      "plants": "trees",
+      "soil": "dry",
+      "waterline": true
+     }
+    },
+    "bed": {
+     "label": "Üres meder",
+     "scene": {
+      "soil": "bed"
+     }
+    },
+    "none": {
+     "label": "Nem látok ilyet",
+     "scene": {
+      "plants": "grass"
+     }
+    }
+   },
+   "when": {
+    "question": "water",
+    "not_in": [
+     "open"
+    ]
+   }
+  },
+  {
+   "id": "memory",
+   "text": "Emlékszel rá, hogy korábban víz borította?",
+   "help": "Az is jó, ha valaki helyi mesélte.",
+   "options": {
+    "recent": {
+     "label": "Igen, az elmúlt 5 évben",
+     "scene": {
+      "water": "open"
+     }
+    },
+    "old": {
+     "label": "Igen, de régebben",
+     "scene": {
+      "water": "patches",
+      "plants": "reeds"
+     }
+    },
+    "never": {
+     "label": "Nem volt itt víz",
+     "scene": {
+      "soil": "dry",
+      "plants": "grass"
+     }
+    }
+   }
+  },
+  {
+   "id": "season",
+   "text": "Mikor szokott itt víz lenni?",
+   "help": "Gondolj egy átlagos évre.",
+   "options": {
+    "most": {
+     "label": "Az év nagy részében",
+     "scene": {
+      "water": "open"
+     }
+    },
+    "spring": {
+     "label": "Főleg tavasszal",
+     "scene": {
+      "water": "patches",
+      "plants": "trees"
+     }
+    },
+    "rain": {
+     "label": "Csak nagy esők után",
+     "scene": {
+      "water": "small",
+      "rain": true
+     }
+    },
+    "gone": {
+     "label": "Mostanában már soha",
+     "scene": {
+      "soil": "cracked"
+     }
+    }
+   },
+   "when": {
+    "question": "memory",
+    "in": [
+     "recent",
+     "old"
+    ]
+   }
+  }
+ ],
+ "photo_kinds": {
+  "landscape": {
+   "label": "Tájkép",
+   "help": "Az egész környezet látsszon, a horizonttal együtt.",
+   "scene": {
+    "water": "patches",
+    "plants": "trees"
+   }
+  },
+  "vegetation": {
+   "label": "Növényzet",
+   "help": "Menj kicsit közelebb, 1-2 méterre a jellemző növényektől.",
+   "scene": {
+    "plants": "reeds",
+    "close": true
+   }
+  },
+  "soil": {
+   "label": "Talajfelszín",
+   "help": "Fényképezz lefelé, hogy látsszon a föld vagy a vízpart.",
+   "scene": {
+    "soil": "cracked",
+    "close": true
+   }
+  }
+ },
+ "habitats": {
+  "open_water": "Tó, holtág, nyílt állóvíz",
+  "reedbed": "Nádas, gyékényes, mocsár",
+  "sedge": "Zsombékos, magassásos",
+  "fen": "Láp",
+  "wet_meadow": "Nedves rét, láprét",
+  "saline": "Szikes tó, szikes mocsár",
+  "wet_forest": "Ártéri, láp- vagy ligeterdő",
+  "watercourse": "Patak, folyó, csatorna",
+  "temporary": "Időszakos vízállás, belvizes folt",
+  "not_wetland": "Nem vizes élőhely",
+  "undetermined": "Az adatokból nem állapítható meg"
+ },
+ "conditions": {
+  "good": "Jó",
+  "moderate": "Közepes",
+  "degraded": "Leromlott",
+  "destroyed": "Megszűnt vagy súlyosan sérült",
+  "undetermined": "Az adatokból nem ítélhető meg"
+ },
+ "ai_modules": {
+  "photo": {
+   "label": "Fényképek értelmezése",
+   "cloud": true,
+   "about": "Leírja, mi látszik a képeken, és megfigyelési típust javasol."
+  },
+  "quality": {
+   "label": "Hiányzó és ellentmondó adatok",
+   "cloud": false,
+   "about": "Jelzi, ha egy bejelentés hiányos vagy ellentmondásos."
+  },
+  "duplicates": {
+   "label": "Lehetséges ismétlődések",
+   "cloud": false,
+   "about": "Közeli helyen és időben tett, hasonló bejelentéseket keres."
+  },
+  "priority": {
+   "label": "Vizsgálatra javasolt helyszínek",
+   "cloud": false,
+   "about": "Kiemeli azokat a helyeket, amelyeket érdemes lehet szakmailag megvizsgálni."
+  },
+  "habitat": {
+   "label": "Lehetséges élőhelytípusok",
+   "cloud": true,
+   "about": "Felveti, milyen élőhelytípus lehet, és mi alapján lehetne eldönteni."
+  },
+  "summary": {
+   "label": "Szakértői összefoglaló",
+   "cloud": true,
+   "about": "Röviden összefoglalja a bejelentést és a helyszín korábbi megfigyeléseit."
+  },
+  "retention": {
+   "label": "Előzetes vízmegtartási javaslat",
+   "cloud": true,
+   "about": "Elmagyarázza, miért lehet érdekes a helyszín, és milyen lehetőségeket érdemes megvizsgálni."
+  }
+ }
+}

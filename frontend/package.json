@@ -1,0 +1,33 @@
+{
+  "name": "watermap-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "mkdir -p public/vendor && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/vendor/",
+    "dev": "next dev",
+    "prebuild": "mkdir -p public/vendor && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/vendor/",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "demo": "node demo/build.mjs"
+  },
+  "dependencies": {
+    "@capacitor/geolocation": "^9.0.1",
+    "maplibre-gl": "^6.23.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "license": "AGPL-3.0-only"
+}

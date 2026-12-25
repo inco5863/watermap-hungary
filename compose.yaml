@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://watermap:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/watermap
+      BEHIND_PROXY: ${BEHIND_PROXY:-}
+      CONTROLLER_NAME: ${CONTROLLER_NAME:-}
+      CONTROLLER_CONTACT: ${CONTROLLER_CONTACT:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes: ["photos:/photos"]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: imresamu/postgis:16-3.4 # postgis/postgis has no ARM version, this build of the same source has
+    restart: unless-stopped
+    environment: { POSTGRES_USER: watermap, POSTGRES_DB: watermap, POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "watermap"], interval: 3s, retries: 30 }
+volumes:
+  data:
+  photos:

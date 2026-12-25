@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import 'maplibre-gl/dist/maplibre-gl.css' layer(base);
+
+@theme {
+  --color-ink: #16302b; --color-muted: #55685f; --color-paper: #f4f6f1; --color-line: #cfd8cf; --color-edge: #7c8f85;
+  --color-water: #0b6374; --color-water-dark: #084b58; --color-water-soft: #e6f3f5;
+  --color-verified: #17693a; --color-verified-soft: #dff1e3; --color-open: #8a4b00; --color-open-soft: #fff3dc;
+  --color-bad: #a12622; --color-bad-soft: #fae3e1; --color-ai: #5a3d8a; --color-ai-soft: #f6f2fc;
+}
+@layer base {
+  body { @apply bg-paper text-ink; }
+  h1, h2, h3 { @apply font-bold text-balance; }
+  h2 { @apply text-xl; } h3 { @apply text-base; }
+  a { @apply text-water underline underline-offset-2; }
+  button, summary, select, [type='checkbox'], [type='radio'] { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+  [aria-pressed='true'] { @apply border-water bg-water-soft ring-2 ring-water; }
+  progress { @apply appearance-none overflow-hidden rounded-full bg-line; }
+  progress::-webkit-progress-bar { @apply bg-line; }
+  progress::-webkit-progress-value { @apply bg-water; }
+  progress::-moz-progress-bar { @apply bg-water; }
+  summary { @apply py-2 font-semibold; }
+}
