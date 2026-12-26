@@ -34,10 +34,10 @@ PostgreSQL-t nem kell telepítened. Windowsra nincs ARM-es PostGIS, ezért az ad
 
 Leállítás: zárd be a fekete ablakot. Az adatok megmaradnak. Ez a gép saját próbapéldánya, más eszközről nem érhető el.
 
-Ha elveszett a jelszó, PowerShellben új fiók készíthető:
+Ha elveszett a jelszó, PowerShellben új fiók készíthető, miközben a WaterMap fut:
 
 ```powershell
-wsl -d Ubuntu-24.04 -u root --cd /opt/watermap/backend -- runuser -u watermap -- env DATABASE_URL=postgresql:///watermap .venv/bin/python -m app.add_user szakerto2 "Teljes Név" expert
+wsl -d Ubuntu-24.04 -u root -- /opt/watermap/uj-fiok szakerto2 "Teljes Név" expert
 ```
 
 ## Indítás Dockerrel

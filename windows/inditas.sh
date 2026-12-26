@@ -23,18 +23,26 @@ chmod -R a+rX "$APP"
 [ -x "$APP/tools/bin/uv" ] || { python3 -m venv "$APP/tools"; "$APP/tools/bin/pip" install -q uv; }
 (cd "$APP/backend" && "$APP/tools/bin/uv" sync -q --frozen --no-dev --python /usr/bin/python3)
 
-service postgresql start >/dev/null
-until runuser -u postgres -- pg_isready -q; do sleep 1; done
+service postgresql start >/dev/null 2>&1 || true # checked below
+for _ in $(seq 60); do runuser -u postgres -- pg_isready -q && break; sleep 1; done
+runuser -u postgres -- pg_isready -q || { echo "Az adatbázis nem indult el:"; pg_lsclusters; tail -n 20 /var/log/postgresql/*.log; exit 1; }
 sql() { (cd / && runuser -u postgres -- psql -qtAX "$@"); }
 [ "$(sql -c "SELECT 1 FROM pg_roles WHERE rolname = 'watermap'")" ] || sql -c "CREATE ROLE watermap LOGIN"
 [ "$(sql -c "SELECT 1 FROM pg_database WHERE datname = 'watermap'")" ] || sql -c "CREATE DATABASE watermap OWNER watermap TEMPLATE template0 ENCODING 'UTF8' LOCALE 'C.UTF-8'"
 sql -d watermap -c "SET client_min_messages = warning" -c "CREATE EXTENSION IF NOT EXISTS postgis"
 
-run() { (cd "$APP/backend" && runuser -u watermap -- env DATABASE_URL="postgresql:///watermap" PHOTO_DIR="$DATA/photos" "$@"); }
+# Ubuntu gives the database another port when 5432 is taken, for example by a second WSL system
+DATABASE_URL="postgresql:///watermap?port=$(sql -c "SHOW port")"
+run() { (cd "$APP/backend" && runuser -u watermap -- env DATABASE_URL="$DATABASE_URL" PHOTO_DIR="$DATA/photos" "$@"); }
+cat > "$APP/uj-fiok" <<END
+#!/bin/sh
+cd "$APP/backend" && exec runuser -u watermap -- env DATABASE_URL="$DATABASE_URL" .venv/bin/python -m app.add_user "\$@"
+END
+chmod 755 "$APP/uj-fiok"
 if [ -z "$(sql -d watermap -c "SELECT to_regclass('public.users')")" ] || [ "$(sql -d watermap -c "SELECT count(*) FROM users")" = 0 ]; then
   echo; echo "=== ÍRD FEL: belépési adatok, csak most láthatók ==="
-  run .venv/bin/python -m app.add_user szakerto "Első szakértő" expert
-  run .venv/bin/python -m app.add_user admin "Adminisztrátor" admin
+  "$APP/uj-fiok" szakerto "Első szakértő" expert
+  "$APP/uj-fiok" admin "Adminisztrátor" admin
   echo "===================================================="
 fi
 
