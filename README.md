@@ -34,11 +34,9 @@ PostgreSQL-t nem kell telepítened. Windowsra nincs ARM-es PostGIS, ezért az ad
 
 Leállítás: zárd be a fekete ablakot. Az adatok megmaradnak. Ez a gép saját próbapéldánya, más eszközről nem érhető el.
 
-Ha elveszett a jelszó, PowerShellben új fiók készíthető, miközben a WaterMap fut:
+Ha elveszett a jelszó, zárd be a fekete ablakot, és kattints duplán a `windows\Uj-jelszavak.cmd` fájlra. A `szakerto` és az `admin` fiók új jelszót kap, és a WaterMap elindul. Az adatok megmaradnak.
 
-```powershell
-wsl -d Ubuntu-24.04 -u root -- /opt/watermap/uj-fiok szakerto2 "Teljes Név" expert
-```
+Ha a 8000-es címet már más program használja, az indító másikat választ. Mindig az ablakban kiírt címet nyisd meg.
 
 ## Indítás Dockerrel
 
@@ -48,7 +46,7 @@ docker compose up -d --build
 docker compose exec app python -m app.add_user admin "Teljes Név" admin
 ```
 
-Az alkalmazás a http://localhost:8000 címen fut. A jelszót az utolsó parancs egyszer írja ki. A szakértői belépés a `/szakertoi/` oldalon van, további fiókokat ott hozhat létre az adminisztrátor.
+Az alkalmazás a http://localhost:8000 címen fut. A jelszót az utolsó parancs egyszer írja ki. Új jelszó meglévő fiókhoz: `docker compose exec app python -m app.add_user admin`. A szakértői belépés a `/szakertoi/` oldalon van, további fiókokat ott hozhat létre az adminisztrátor.
 
 Éles üzemben HTTPS kell, mert a böngésző csak így ad helyadatot és így telepíthető az alkalmazás. Tegyél elé fordított proxyt (például Caddy), amely az `X-Forwarded-For` fejlécbe a látogató címét írja, és állítsd be: `BEHIND_PROXY=1`.
 

@@ -64,9 +64,13 @@ class NewUser(BaseModel):
     role: Literal["expert", "moderator", "admin"]
 
 
+def new_password() -> str:
+    return "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(16))  # no characters that look alike
+
+
 def create_user(conn: Connection, new: NewUser) -> dict:
     username = text(new.username, "Felhasználónév", 3, 40).lower()
-    password = secrets.token_urlsafe(12)
+    password = new_password()
     try:
         with conn.transaction():
             user = one(conn, "INSERT INTO users (username, name, organization, role, password) VALUES (%s, %s, %s, %s, %s) RETURNING id",
@@ -74,6 +78,15 @@ def create_user(conn: Connection, new: NewUser) -> dict:
     except UniqueViolation:
         raise UserError("Ez a felhasználónév már foglalt.") from None
     return {"id": user["id"], "username": username, "password": password}
+
+
+def reset_password(conn: Connection, username: str) -> dict:
+    password = new_password()
+    user = one(conn, "UPDATE users SET password = %s WHERE username = %s RETURNING id, username", [hash_password(password), username.strip().lower()])
+    if not user:
+        raise UserError("Nincs ilyen felhasználónév.")
+    conn.execute("DELETE FROM sessions WHERE user_id = %s", [user["id"]])
+    return {**user, "password": password}
 
 
 class Login(BaseModel):
