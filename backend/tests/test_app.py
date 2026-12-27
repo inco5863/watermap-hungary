@@ -6,9 +6,12 @@ from datetime import datetime, timezone
 import psycopg
 import pytest
 from conftest import VERIFY, picture
+from fastapi.testclient import TestClient
 
 from app import photos
+from app.accounts import NewUser, create_user, reset_password
 from app.ai import priority_locations
+from app.db import UserError
 from app.survey import answers_valid
 from app.web import RateLimit
 
@@ -290,6 +293,18 @@ def test_forged_and_unknown_requests(world):
     assert world.public.get("/api/expert/queue").status_code == 401
     cookie = world.public.post("/api/login", json={"username": "x", "password": "y"})
     assert cookie.status_code == 401 and "set-cookie" not in cookie.headers
+
+
+def test_new_password_replaces_the_old_one_and_ends_the_session(world):
+    user = create_user(world.db, NewUser(username="felejt", name="Feledékeny Szakértő", role="expert"))
+    client = TestClient(world.app)
+    login = lambda password: client.post("/api/login", json={"username": "felejt", "password": password}).status_code
+    assert login(user["password"]) == 200
+    fresh = reset_password(world.db, "Felejt ")["password"]
+    assert client.get("/api/me").json() is None
+    assert login(user["password"]) == 401 and login(fresh) == 200
+    with pytest.raises(UserError):
+        reset_password(world.db, "nincs")
 
 
 def test_disabling_an_expert_ends_the_session(world):

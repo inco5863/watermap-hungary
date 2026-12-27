@@ -12,5 +12,5 @@ echo Ha utána is ezt látod, nyisd meg egyszer az Ubuntu 24.04 alkalmazást a S
 pause
 exit /b 1
 :run
-wsl -d %DISTRO% -u root --cd "%CD%" -- bash windows/inditas.sh
+wsl -d %DISTRO% -u root --cd "%CD%" -- bash windows/inditas.sh %1
 pause
